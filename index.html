@@ -117,6 +117,8 @@
   .facts-src{margin-top:12px;font-size:14px;color:var(--muted)}
   @media (max-width:900px){ .facts{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .facts{grid-template-columns:1fr} }
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  @media (max-width:900px){ .grid3{grid-template-columns:1fr} }
   .js-anim .reveal{opacity:0}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
@@ -152,12 +154,14 @@
         </figure>
         <div>
           <ol class="route reveal" aria-label="Что по пути">
-            <li>Стоянка яхт в бухте Экинчик</li>
-            <li>Гулет по лабиринтам реки Дальян</li>
-            <li>Пляж с черепахами Каретта-Каретта</li>
-            <li>Ферма голубых крабов: можно попробовать этот деликатес</li>
+            <li>Старт из Ekincik My Marina, сначала морские пещеры у бухты</li>
+            <li>Река Дальян</li>
+            <li>Пляж Изтузу, где гнездятся черепахи Каретта-Каретта</li>
+            <li>Древний город Каунос</li>
             <li>Ликийские гробницы, визитная карточка побережья</li>
-            <li>Городок Дальян и руины Кауноса</li>
+            <li>Грязевые ванны и термальный сероводородный источник</li>
+            <li>Ловля голубых крабов</li>
+            <li>Центр Дальяна</li>
           </ol>
         </div>
       </div>
@@ -175,6 +179,42 @@
       <div class="guides">
         <div class="guide reveal"><b>Виктория</b><span>гид в Каунасе · <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a></span></div>
         <div class="guide reveal"><b>Дмитрий</b><span>капитан гулеты · <a href="https://www.instagram.com/dima_dalyannn/" target="_blank" rel="noopener">@dima_dalyannn</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="places" style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Места рядом</div>
+        <h2>Куда ещё зайти</h2>
+      </div>
+      <div class="grid3">
+        <article class="card reveal">
+          <div class="ph"><img src="img/delik.jpg" alt="Остров Делик со сквозной аркой в скале и маяком, рядом прогулочная лодка" loading="lazy"></div>
+          <div class="body">
+            <h3>Остров Делик</h3>
+            <p>Небольшой остров напротив Черепашьего пляжа. Хорошее место, чтобы искупаться или переночевать на якоре в диком месте. Delik по-турецки значит «отверстие»: остров назван так из-за сквозной арки в скале.</p>
+            <span class="src">Пост @dalyan_tours от 04.01.2023</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="img/cave.jpg" alt="Грот с низким каменным сводом над водой" loading="lazy"></div>
+          <div class="body">
+            <h3>Голубая пещера</h3>
+            <p>Так местные жители называют этот грот. По поверью, если искупаться в нём, то в течение года встретишь свою любовь.</p>
+            <span class="src">Пост @dalyan_tours · фото из этого поста</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="img/candir.jpg" alt="Скала над рекой Дальян и лодки у причала" loading="lazy"></div>
+          <div class="body">
+            <h3>Деревня Чандыр</h3>
+            <p>Деревня напротив пляжа Изтузу. Здесь кафе и рестораны с традиционной турецкой кухней и экологичные продукты. От причала деревянные ступени ведут на смотровую площадку с видом на реку и руины Кауноса.</p>
+            <p class="note">В скале у воды вырублены отверстия. По словам автора поста, туда ставили факелы, чтобы лодки ночью находили причал.</p>
+            <span class="src">Пост @dalyan_tours</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -270,9 +310,11 @@
       <li>Древний Каунос: Aerdemsenturk, <a href="https://commons.wikimedia.org/wiki/File:Kaunos_Antik_Kenti.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
       <li>Ликийская гробница: Tolga Alan, <a href="https://commons.wikimedia.org/wiki/File:Kaunos_Tombs_Closer_to_the_history.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
       <li>Пляж черепах: Ebru73, <a href="https://commons.wikimedia.org/wiki/File:Turtle_Beach,_Dalyan.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+      <li>Остров Делик: Tutku Çetinel, <a href="https://commons.wikimedia.org/wiki/File:Delik_Adas%C4%B1_-_panoramio.jpg" target="_blank" rel="noopener">CC BY 3.0</a></li>
+      <li>Река у деревни Чандыр: karel291, <a href="https://commons.wikimedia.org/wiki/File:48800_%C3%87and%C4%B1r-K%C3%B6yce%C4%9Fiz-Mu%C4%9Fla,_Turkey_-_panoramio_(4).jpg" target="_blank" rel="noopener">CC BY 3.0</a></li>
       <li>Флаги на лодках в Дальяне: E4024, <a href="https://commons.wikimedia.org/wiki/File:Dalyan_-_Flags_of_Turkey.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     </ul>
-    <p class="meta">Идеи взяты из публичных постов <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a> (просмотрено 29.12.2026). Фото выше не из этого аккаунта.</p>
+    <p class="meta">Идеи взяты из публичных постов <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a> (просмотрено 29.12.2026). Фото выше не из этого аккаунта, кроме Голубой пещеры: это фото @dalyan_tours.</p>
   </div>
 </footer>
 
