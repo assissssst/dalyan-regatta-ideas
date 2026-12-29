@@ -75,7 +75,7 @@
   .plan{background:var(--fg);color:#fff;border-radius:32px;padding:56px clamp(24px,5vw,64px);margin-top:8px}
   .plan h2{color:#fff}
   .plan .lead{color:rgba(255,255,255,.78)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
   .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px}
   .step .t{font-size:14px;font-weight:700;color:#FDBA8C;letter-spacing:.06em}
   .step h4{font-size:19px;margin:8px 0 6px}
@@ -99,6 +99,17 @@
   }
   @media (max-width:560px){ .steps{grid-template-columns:1fr} .hero .wrap{padding-bottom:48px} }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  .route{list-style:none;display:grid;gap:10px;margin-top:6px;counter-reset:r}
+  .route li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;counter-increment:r}
+  .route li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;background:var(--sea-soft);color:var(--sea);font-weight:800;font-size:14px;display:grid;place-items:center}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .duo figure{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10}
+  .duo img{width:100%;height:100%;object-fit:cover}
+  .guides{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .guide{background:var(--accent-soft);border-radius:18px;padding:18px 22px}
+  .guide b{display:block;font-size:18px}
+  .guide span{color:var(--muted);font-size:15px}
+  @media (max-width:700px){ .duo,.guides{grid-template-columns:1fr} }
   .js-anim .reveal{opacity:0}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
@@ -110,9 +121,9 @@
   <div class="wrap">
     <span class="eyebrow reveal">Регаты · осень · Турция</span>
     <h1 class="reveal">Дальян для участников регаты</h1>
-    <p class="reveal">Что можно устроить на берегу между гонками. Идеи собраны из аккаунта <b>@dalyan_tours</b> («Экскурсии Дальян, Мармарис»): река, грязевые ванны, закаты.</p>
+    <p class="reveal">Что можно устроить на берегу между гонками: день на гулете по реке до древнего Кауноса, грязевые ванны, закаты. Идеи из аккаунта <b>@dalyan_tours</b>, его ведёт Виктория, гид в Каунасе.</p>
     <div class="hero-cta reveal">
-      <a class="btn btn-primary" href="#ideas">Смотреть идеи
+      <a class="btn btn-primary" href="#route">Главная идея
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
       <a class="btn btn-ghost" href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">Instagram @dalyan_tours</a>
     </div>
@@ -120,27 +131,65 @@
 </header>
 
 <main>
-  <section id="ideas">
+  <section id="route">
     <div class="wrap">
       <div class="reveal">
-        <div class="kicker">Идеи</div>
-        <h2>Чем заняться на берегу</h2>
-        <p class="lead">Темы, которые повторяются в постах аккаунта. Их можно устроить в свободные от гонок дни.</p>
+        <div class="kicker">Идея №1 · совет dreamsailing.ru</div>
+        <h2>Из бухты Экинчик на гулете в древний Каунос</h2>
+        <p class="lead">Эту береговую программу советует dreamsailing.ru в совместном посте с @dalyan_tours. Яхты встают в бухте Экинчик, а дальше группа пересаживается на небольшие гулеты и идёт по лабиринтам реки Дальян. На экскурсию закладывайте целый день.</p>
+      </div>
+      <div class="feature">
+        <figure class="reveal">
+          <img src="img/kaunos.jpg" alt="Вид сверху на руины древнего Кауноса, озеро и дельту реки Дальян" loading="lazy">
+          <figcaption class="tag">Древний Каунос и дельта реки Дальян</figcaption>
+        </figure>
+        <div>
+          <ol class="route reveal" aria-label="Что по пути">
+            <li>Стоянка в бухте Экинчик, «одно из лучших мест для стоянки»</li>
+            <li>Гулет по лабиринтам реки Дальян</li>
+            <li>Пляж с черепахами Каретта-Каретта</li>
+            <li>Ферма голубых крабов: здесь советуют попробовать этот деликатес</li>
+            <li>Ликийские гробницы, «визитная карточка побережья»</li>
+            <li>Городок Дальян и руины Кауноса</li>
+          </ol>
+        </div>
+      </div>
+      <div class="duo">
+        <figure class="reveal"><img src="img/tombs.jpg" alt="Ликийская гробница, высеченная в скале, Каунос" loading="lazy"><figcaption class="tag">Ликийские гробницы</figcaption></figure>
+        <figure class="reveal"><img src="img/beach.jpg" alt="Песчаный пляж черепах Изтузу у Дальяна" loading="lazy"><figcaption class="tag">Пляж черепах (Изтузу)</figcaption></figure>
+      </div>
+      <blockquote class="reveal" style="margin-top:24px">
+        <p>«Чтобы ваше путешествие было не просто блужданием по историческим местам, рекомендуем вам взять экскурсию с гидом… Каждый раз обращаемся только к Виктории и Дмитрию. Очень рекомендуем».</p>
+        <cite>dreamsailing.ru и @dalyan_tours, пост от 28 ноября 2024 · <a href="https://www.instagram.com/share/EOMoaKGUt" target="_blank" rel="noopener">открыть</a></cite>
+      </blockquote>
+      <div class="guides">
+        <div class="guide reveal"><b>Виктория</b><span>гид в Каунасе · <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a></span></div>
+        <div class="guide reveal"><b>Дмитрий</b><span>капитан гулеты · <a href="https://www.instagram.com/dima_dalyannn/" target="_blank" rel="noopener">@dima_dalyannn</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas" style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Ещё идеи</div>
+        <h2>Чем дополнить программу</h2>
+        <p class="lead">Темы, которые повторяются в постах @dalyan_tours. Их можно добавить к экскурсии или устроить в другие свободные от гонок дни.</p>
       </div>
       <div class="grid">
         <article class="card reveal">
           <div class="ph"><img src="img/river.jpg" alt="Вид с прогулочной лодки с турецким флагом на реку Дальян и горы" loading="lazy"></div>
           <div class="body">
-            <span class="num">01</span>
-            <h3>Неспешная прогулка по реке Дальян</h3>
-            <p>Спокойный формат после гонок: лодка, река, горы. В аккаунте его называют «эстетикой неспешного путешествия».</p>
+            <span class="num">02</span>
+            <h3>Короткая прогулка по реке</h3>
+            <p>Если на целый день времени нет: лодка, река, горы. В аккаунте этот формат называют «эстетикой неспешного путешествия».</p>
             <a class="src" href="https://www.instagram.com/reel/De5AFufR4om/" target="_blank" rel="noopener">Пост от 24.10.2026</a>
           </div>
         </article>
         <article class="card reveal">
           <div class="ph"><img src="img/mud.jpg" alt="Люди в грязевой ванне под открытым небом" loading="lazy"></div>
           <div class="body">
-            <span class="num">02</span>
+            <span class="num">03</span>
             <h3>Грязевые ванны</h3>
             <p>Весёлая и необычная активность для всей команды. Ванны под открытым небом, грязь с серой и минералами.</p>
             <p class="note">О пользе для здоровья пишет сам аккаунт, медицинские данные мы не проверяли.</p>
@@ -150,7 +199,7 @@
         <article class="card reveal">
           <div class="ph"><img src="img/sunset.jpg" alt="Солнце над морем, вид с палубы прогулочной лодки у Дальяна" loading="lazy"></div>
           <div class="body">
-            <span class="num">03</span>
+            <span class="num">04</span>
             <h3>Закат на воде</h3>
             <p>Самая частая тема аккаунта: «Каждый закат в Дальяне красив по-своему». Хорошее время для вечерней прогулки или для начала ужина.</p>
             <span class="src">Посты: <a href="https://www.instagram.com/reel/DPi8JtFDBwO/" target="_blank" rel="noopener">08.10.2025</a> · <a href="https://www.instagram.com/reel/DRee7AsjDts/" target="_blank" rel="noopener">25.11.2025</a> · <a href="https://www.instagram.com/reel/De4Z1rHtP5Z/" target="_blank" rel="noopener">24.10.2026</a></span>
@@ -159,7 +208,7 @@
         <article class="card reveal">
           <div class="ph"><img src="img/flags.jpg" alt="Лодки с турецкими флагами у причала в Дальяне, на скале ликийские гробницы" loading="lazy"></div>
           <div class="body">
-            <span class="num">04</span>
+            <span class="num">05</span>
             <h3>Парад лодок 29 октября</h3>
             <p>В День Республики 2026 года по реке прошёл парад из 103 лодок, по числу лет республики. Если регата попадает на конец октября, это зрелище можно включить в программу.</p>
             <p class="note">Будет ли парад в 2027 году, нужно уточнить.</p>
@@ -175,11 +224,12 @@
       <div class="plan reveal">
         <div class="kicker" style="color:#FDBA8C">Набросок</div>
         <h2>Как может выглядеть береговой день</h2>
-        <p class="lead">Это наш вариант сборки из идей выше, а не готовый тур. Время и порядок нужно согласовать с @dalyan_tours.</p>
+        <p class="lead">Маршрут из поста dreamsailing.ru, к нему добавлены идеи выше. Это не готовый тур: порядок и время нужно согласовать с Викторией.</p>
         <div class="steps">
-          <div class="step"><div class="t">ДНЁМ</div><h4>Река</h4><p>Прогулка на лодке по реке Дальян.</p></div>
-          <div class="step"><div class="t">ПОСЛЕ</div><h4>Грязевые ванны</h4><p>Для желающих, с остановкой по пути.</p></div>
-          <div class="step"><div class="t">ВЕЧЕР</div><h4>Закат на воде</h4><p>Встретить закат с воды.</p></div>
+          <div class="step"><div class="t">УТРО</div><h4>Бухта Экинчик</h4><p>Яхты на стоянке, пересадка на гулет.</p></div>
+          <div class="step"><div class="t">ДНЁМ</div><h4>Река и черепахи</h4><p>Лабиринты реки, пляж Каретта-Каретта, голубые крабы.</p></div>
+          <div class="step"><div class="t">ПОСЛЕ</div><h4>Гробницы и Каунос</h4><p>Ликийские гробницы, руины Кауноса с гидом.</p></div>
+          <div class="step"><div class="t">ПО ЖЕЛАНИЮ</div><h4>Ванны или закат</h4><p>Грязевые ванны или закат на воде.</p></div>
         </div>
       </div>
     </div>
@@ -195,8 +245,8 @@
       <div class="qs">
         <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg><p>Может ли @dalyan_tours организовать частную регату? Если да, то как это устроено: даты, марина, маршрут, сколько яхт, нужны ли свои шкиперы.</p></div>
         <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>Даты и места стоянки осенних регат: Дальян, Мармарис или другая марина.</p></div>
-        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><p>Цены на прогулку по реке и грязевые ванны, а также скидка на группу.</p></div>
-        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><p>Можно ли собрать всё в один пакет «река, ванны, закат» под даты регаты.</p></div>
+        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><p>Сколько стоят экскурсия с гидом и гулет, сколько человек берёт одна гулета, есть ли скидка на группу.</p></div>
+        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><p>Можно ли собрать всё в один день под даты регаты: Экинчик, Каунос, ванны, закат.</p></div>
       </div>
     </div>
   </section>
@@ -210,9 +260,12 @@
       <li>Лодка с флагом на реке Дальян: rob Stoeltje, <a href="https://commons.wikimedia.org/wiki/File:Dalyan_-_Varen_in_een_boot_met_vlag_(5638015060).jpg" target="_blank" rel="noopener">CC BY 2.0</a></li>
       <li>Грязевая ванна: Cristian-Mihail Miehs, <a href="https://commons.wikimedia.org/wiki/File:Baie_cu_namol_-_Turcia_2006.jpg" target="_blank" rel="noopener">общественное достояние</a></li>
       <li>Закат с лодки: jakegutteridge2020, <a href="https://commons.wikimedia.org/wiki/File:Mountains_in_Dalyan_from_a_passenger_boat.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+      <li>Древний Каунос: Aerdemsenturk, <a href="https://commons.wikimedia.org/wiki/File:Kaunos_Antik_Kenti.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+      <li>Ликийская гробница: Tolga Alan, <a href="https://commons.wikimedia.org/wiki/File:Kaunos_Tombs_Closer_to_the_history.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+      <li>Пляж черепах: Ebru73, <a href="https://commons.wikimedia.org/wiki/File:Turtle_Beach,_Dalyan.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
       <li>Флаги на лодках в Дальяне: E4024, <a href="https://commons.wikimedia.org/wiki/File:Dalyan_-_Flags_of_Turkey.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
     </ul>
-    <p class="meta">Идеи и цитаты взяты из публичных постов <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a> (просмотрено 29.12.2026). Фото выше не из этого аккаунта.</p>
+    <p class="meta">Идеи и цитаты взяты из публичных постов <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a>, в том числе совместного с dreamsailing.ru (просмотрено 29.12.2026). Фото выше не из этого аккаунта.</p>
   </div>
 </footer>
 
