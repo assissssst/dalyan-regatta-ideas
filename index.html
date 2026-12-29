@@ -110,6 +110,13 @@
   .guide b{display:block;font-size:18px}
   .guide span{color:var(--muted);font-size:15px}
   @media (max-width:700px){ .duo,.guides{grid-template-columns:1fr} }
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
+  .fact b{display:block;font-size:18px;line-height:1.25;margin-bottom:6px}
+  .fact p{color:var(--muted);font-size:15px}
+  .facts-src{margin-top:12px;font-size:14px;color:var(--muted)}
+  @media (max-width:900px){ .facts{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .facts{grid-template-columns:1fr} }
   .js-anim .reveal{opacity:0}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
@@ -158,6 +165,13 @@
         <figure class="reveal"><img src="img/tombs.jpg" alt="Ликийская гробница, высеченная в скале, Каунос" loading="lazy"><figcaption class="tag">Ликийские гробницы</figcaption></figure>
         <figure class="reveal"><img src="img/beach.jpg" alt="Песчаный пляж черепах Изтузу у Дальяна" loading="lazy"><figcaption class="tag">Пляж черепах (Изтузу)</figcaption></figure>
       </div>
+      <div class="facts">
+        <div class="fact reveal"><b>Турецкая Венеция</b><p>В Дальяне вместо такси берут лодку. Лодки идут по реке среди высоких камышей.</p></div>
+        <div class="fact reveal"><b>Гробницы Кавна</b><p>Храмы прямо в скале над рекой. Им около 2400 лет.</p></div>
+        <div class="fact reveal"><b>Порт, который ушёл от моря</b><p>Кавн (Каунос) был морским портом, но его гавань затянуло илом.</p></div>
+        <div class="fact reveal"><b>Коса Изтузу</b><p>С одной стороны река, с другой море. По ночам здесь откладывают яйца черепахи каретты.</p></div>
+      </div>
+      <p class="facts-src reveal">По сторис @dalyan_tours от 29.12.2026.</p>
       <div class="guides">
         <div class="guide reveal"><b>Виктория</b><span>гид в Каунасе · <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a></span></div>
         <div class="guide reveal"><b>Дмитрий</b><span>капитан гулеты · <a href="https://www.instagram.com/dima_dalyannn/" target="_blank" rel="noopener">@dima_dalyannn</a></span></div>
@@ -219,7 +233,6 @@
       <div class="plan reveal">
         <div class="kicker" style="color:#FDBA8C">Набросок</div>
         <h2>Как может выглядеть береговой день</h2>
-        <p class="lead">Это не готовый тур: порядок и время нужно согласовать с Викторией.</p>
         <div class="steps">
           <div class="step"><div class="t">УТРО</div><h4>Бухта Экинчик</h4><p>Яхты на стоянке, пересадка на гулет.</p></div>
           <div class="step"><div class="t">ДНЁМ</div><h4>Река и черепахи</h4><p>Лабиринты реки, пляж Каретта-Каретта, голубые крабы.</p></div>
