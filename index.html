@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Дальян для участников регаты — идеи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5FAFD; --card:#FFFFFF; --fg:#0C3550; --muted:#4A5E6D; --line:#D6E7F2;
+    --sea:#0369A1; --sea-soft:#E3F2FB; --accent:#C2410C; --accent-soft:#FFF1E8;
+    --radius:22px; --shadow:0 1px 2px rgba(12,53,80,.06),0 12px 32px rgba(12,53,80,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Manrope",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--sea)}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,40,.15) 0%,rgba(6,26,40,.35) 45%,rgba(6,26,40,.85) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:72px;width:100%}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hero h1{font-size:clamp(40px,7vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:18px 0 16px;max-width:900px}
+  .hero p{font-size:clamp(17px,2vw,21px);max-width:620px;color:rgba(255,255,255,.9)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s ease,background .2s ease;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#9A3412}
+  .btn-ghost{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.26)}
+  .btn svg{width:18px;height:18px}
+
+  section{padding:96px 0}
+  .kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+  h2{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:10px 0 18px;max-width:780px}
+  .lead{color:var(--muted);font-size:19px;max-width:720px}
+
+  /* feature */
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+  .feature figure{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+  .feature figure img{width:100%;height:100%;object-fit:cover}
+  .tag{position:absolute;left:14px;bottom:14px;background:rgba(6,26,40,.72);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  blockquote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+  blockquote p{font-size:17px}
+  blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted)}
+  .stat{display:flex;gap:16px;align-items:center;background:var(--accent-soft);border-radius:18px;padding:18px 22px;margin-top:6px}
+  .stat b{font-size:44px;line-height:1;color:var(--accent);font-weight:800}
+  .stat span{color:var(--fg);font-weight:600}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(12,53,80,.06),0 20px 44px rgba(12,53,80,.12)}
+  .card .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .card:hover .ph img{transform:scale(1.04)}
+  .card .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .num{font-size:13px;font-weight:800;color:var(--sea);letter-spacing:.08em}
+  .card h3{font-size:24px;line-height:1.2;letter-spacing:-.015em}
+  .card p{color:var(--muted)}
+  .src{margin-top:auto;padding-top:8px;font-size:14px}
+  .note{font-size:14px;background:var(--sea-soft);color:var(--fg);border-radius:12px;padding:10px 14px}
+
+  /* day plan */
+  .plan{background:var(--fg);color:#fff;border-radius:32px;padding:56px clamp(24px,5vw,64px);margin-top:8px}
+  .plan h2{color:#fff}
+  .plan .lead{color:rgba(255,255,255,.78)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px}
+  .step .t{font-size:14px;font-weight:700;color:#FDBA8C;letter-spacing:.06em}
+  .step h4{font-size:19px;margin:8px 0 6px}
+  .step p{font-size:15px;color:rgba(255,255,255,.78)}
+
+  /* questions */
+  .qs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+  .q{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .q svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
+
+  footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer h5{font-size:15px;color:var(--fg);margin-bottom:10px}
+  footer ul{list-style:none;display:grid;gap:6px}
+  footer .meta{margin-top:24px}
+
+  @media (max-width:900px){
+    .feature{grid-template-columns:1fr;gap:28px}
+    .grid,.qs{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    section{padding:72px 0}
+  }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr} .hero .wrap{padding-bottom:48px} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  .js-anim .reveal{opacity:0}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="Парусная яхта идёт в бейдевинд на закате у берегов Турции" fetchpriority="high">
+  <div class="wrap">
+    <span class="eyebrow reveal">Регаты · осень · Турция</span>
+    <h1 class="reveal">Дальян для участников регаты</h1>
+    <p class="reveal">Что можно устроить на берегу между гонками. Идеи собраны из аккаунта <b>@dalyan_tours</b> («Экскурсии Дальян, Мармарис»): река, грязевые ванны, закаты.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary" href="#ideas">Смотреть идеи
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">Instagram @dalyan_tours</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="ideas">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Идеи</div>
+        <h2>Чем заняться на берегу</h2>
+        <p class="lead">Темы, которые повторяются в постах аккаунта. Их можно устроить в свободные от гонок дни.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="ph"><img src="img/river.jpg" alt="Вид с прогулочной лодки с турецким флагом на реку Дальян и горы" loading="lazy"></div>
+          <div class="body">
+            <span class="num">01</span>
+            <h3>Неспешная прогулка по реке Дальян</h3>
+            <p>Спокойный формат после гонок: лодка, река, горы. В аккаунте его называют «эстетикой неспешного путешествия».</p>
+            <a class="src" href="https://www.instagram.com/reel/De5AFufR4om/" target="_blank" rel="noopener">Пост от 24.10.2026</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="img/mud.jpg" alt="Люди в грязевой ванне под открытым небом" loading="lazy"></div>
+          <div class="body">
+            <span class="num">02</span>
+            <h3>Грязевые ванны</h3>
+            <p>Весёлая и необычная активность для всей команды. Ванны под открытым небом, грязь с серой и минералами.</p>
+            <p class="note">О пользе для здоровья пишет сам аккаунт, медицинские данные мы не проверяли.</p>
+            <a class="src" href="https://www.instagram.com/reel/C9kLG9UtxfE/" target="_blank" rel="noopener">Пост от 18.07.2024</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="img/sunset.jpg" alt="Солнце над морем, вид с палубы прогулочной лодки у Дальяна" loading="lazy"></div>
+          <div class="body">
+            <span class="num">03</span>
+            <h3>Закат на воде</h3>
+            <p>Самая частая тема аккаунта: «Каждый закат в Дальяне красив по-своему». Хорошее время для вечерней прогулки или для начала ужина.</p>
+            <span class="src">Посты: <a href="https://www.instagram.com/reel/DPi8JtFDBwO/" target="_blank" rel="noopener">08.10.2025</a> · <a href="https://www.instagram.com/reel/DRee7AsjDts/" target="_blank" rel="noopener">25.11.2025</a> · <a href="https://www.instagram.com/reel/De4Z1rHtP5Z/" target="_blank" rel="noopener">24.10.2026</a></span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="img/flags.jpg" alt="Лодки с турецкими флагами у причала в Дальяне, на скале ликийские гробницы" loading="lazy"></div>
+          <div class="body">
+            <span class="num">04</span>
+            <h3>Парад лодок 29 октября</h3>
+            <p>В День Республики 2026 года по реке прошёл парад из 103 лодок, по числу лет республики. Если регата попадает на конец октября, это зрелище можно включить в программу.</p>
+            <p class="note">Будет ли парад в 2027 году, нужно уточнить.</p>
+            <a class="src" href="https://www.instagram.com/reel/DfHCqp_xzfD/" target="_blank" rel="noopener">Пост от 30.10.2026</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="plan reveal">
+        <div class="kicker" style="color:#FDBA8C">Набросок</div>
+        <h2>Как может выглядеть береговой день</h2>
+        <p class="lead">Это наш вариант сборки из идей выше, а не готовый тур. Время и порядок нужно согласовать с @dalyan_tours.</p>
+        <div class="steps">
+          <div class="step"><div class="t">ДНЁМ</div><h4>Река</h4><p>Прогулка на лодке по реке Дальян.</p></div>
+          <div class="step"><div class="t">ПОСЛЕ</div><h4>Грязевые ванны</h4><p>Для желающих, с остановкой по пути.</p></div>
+          <div class="step"><div class="t">ВЕЧЕР</div><h4>Закат на воде</h4><p>Встретить закат с воды.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Перед бронированием</div>
+        <h2>Что уточнить</h2>
+        <p class="lead">В постах нет цен и расписаний. В профиле указано: «Оплата во время тура».</p>
+      </div>
+      <div class="qs">
+        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg><p>Может ли @dalyan_tours организовать частную регату? Если да, то как это устроено: даты, марина, маршрут, сколько яхт, нужны ли свои шкиперы.</p></div>
+        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>Даты и места стоянки осенних регат: Дальян, Мармарис или другая марина.</p></div>
+        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><p>Цены на прогулку по реке и грязевые ванны, а также скидка на группу.</p></div>
+        <div class="q reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><p>Можно ли собрать всё в один пакет «река, ванны, закат» под даты регаты.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h5>Фото: Wikimedia Commons</h5>
+    <ul>
+      <li>Яхта на закате: Arnas Goldberg, <a href="https://commons.wikimedia.org/wiki/File:Close_Hauled_(138379585).jpeg" target="_blank" rel="noopener">CC BY 3.0</a></li>
+      <li>Лодка с флагом на реке Дальян: rob Stoeltje, <a href="https://commons.wikimedia.org/wiki/File:Dalyan_-_Varen_in_een_boot_met_vlag_(5638015060).jpg" target="_blank" rel="noopener">CC BY 2.0</a></li>
+      <li>Грязевая ванна: Cristian-Mihail Miehs, <a href="https://commons.wikimedia.org/wiki/File:Baie_cu_namol_-_Turcia_2006.jpg" target="_blank" rel="noopener">общественное достояние</a></li>
+      <li>Закат с лодки: jakegutteridge2020, <a href="https://commons.wikimedia.org/wiki/File:Mountains_in_Dalyan_from_a_passenger_boat.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+      <li>Флаги на лодках в Дальяне: E4024, <a href="https://commons.wikimedia.org/wiki/File:Dalyan_-_Flags_of_Turkey.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    </ul>
+    <p class="meta">Идеи и цитаты взяты из публичных постов <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a> (просмотрено 29.12.2026). Фото выше не из этого аккаунта.</p>
+  </div>
+</footer>
+
+<script type="module">
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    try {
+      const { animate, inView, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11/+esm");
+      // hero: staggered entrance
+      animate(".hero .reveal", { opacity: [0, 1], y: [28, 0] }, { duration: 0.8, delay: stagger(0.12), easing: [0.22, 1, 0.36, 1] });
+      animate(".hero img", { scale: [1.08, 1] }, { duration: 2.2, easing: [0.22, 1, 0.36, 1] });
+      // sections: reveal on scroll
+      document.querySelectorAll("main .reveal").forEach((el) => {
+        inView(el, () => {
+          animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.7, easing: [0.22, 1, 0.36, 1] });
+        }, { margin: "0px 0px -10% 0px" });
+      });
+      // tap feedback on buttons
+      document.querySelectorAll(".btn").forEach((b) => {
+        b.addEventListener("pointerdown", () => animate(b, { scale: 0.96 }, { duration: 0.12 }));
+        ["pointerup", "pointerleave"].forEach((e) => b.addEventListener(e, () => animate(b, { scale: 1 }, { duration: 0.2 })));
+      });
+    } catch (e) {
+      document.documentElement.classList.remove("js-anim");
+    }
+  }
+</script>
+</body>
+</html>
