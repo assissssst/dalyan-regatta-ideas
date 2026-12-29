@@ -7,6 +7,7 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <title>Дальян для участников регаты — идеи</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -119,6 +120,17 @@
   @media (max-width:560px){ .facts{grid-template-columns:1fr} }
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
   @media (max-width:900px){ .grid3{grid-template-columns:1fr} }
+  .mapbox{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:40px;align-items:start}
+  #map{height:560px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);z-index:0}
+  .legend{list-style:none;display:grid;gap:8px}
+  .legend li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+  .legend li:hover,.legend li:focus-visible{border-color:var(--sea);transform:translateX(2px);outline:none}
+  .legend .dot,.pin{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .legend b{display:block;font-size:15px}
+  .legend span.t{font-size:13px;color:var(--muted)}
+  .map-note{margin-top:14px;font-size:14px;color:var(--muted)}
+  .leaflet-popup-content{font-family:"Manrope",system-ui,sans-serif;font-size:14px;line-height:1.45}
+  @media (max-width:900px){ .mapbox{grid-template-columns:1fr} #map{height:420px} }
   .js-anim .reveal{opacity:0}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
@@ -180,6 +192,20 @@
         <div class="guide reveal"><b>Виктория</b><span>гид в Каунасе · <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a></span></div>
         <div class="guide reveal"><b>Дмитрий</b><span>капитан гулеты · <a href="https://www.instagram.com/dima_dalyannn/" target="_blank" rel="noopener">@dima_dalyannn</a></span></div>
       </div>
+    </div>
+  </section>
+
+  <section id="map-section" style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Карта</div>
+        <h2>Все точки на карте</h2>
+      </div>
+      <div class="mapbox">
+        <div id="map" class="reveal" role="region" aria-label="Карта мест вокруг Дальяна"></div>
+        <ol class="legend reveal" id="legend"></ol>
+      </div>
+      <p class="map-note">Координаты взяты из OpenStreetMap и Wikidata. Голубой пещеры и фермы голубых крабов на карте нет: их точного места в открытых источниках не нашлось.</p>
     </div>
   </section>
 
@@ -317,6 +343,39 @@
     <p class="meta">Идеи взяты из публичных постов <a href="https://www.instagram.com/dalyan_tours/" target="_blank" rel="noopener">@dalyan_tours</a> (просмотрено 29.12.2026). Фото выше не из этого аккаунта, кроме Голубой пещеры: это фото @dalyan_tours.</p>
   </div>
 </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  if (!window.L) { document.getElementById('map').innerHTML = '<p style="padding:24px">Карта не загрузилась. Проверьте подключение к интернету.</p>'; return; }
+  var pts = [
+    {n:"Ekincik My Marina", t:"Старт экскурсии, стоянка яхт в бухте Экинчик", c:[36.824007,28.565648]},
+    {n:"Остров Делик", t:"Купание и ночёвка на якоре, сквозная арка в скале", c:[36.796111,28.596667]},
+    {n:"Пляж Изтузу", t:"Коса между рекой и морем, гнездовья черепах каретты", c:[36.788349,28.625021]},
+    {n:"Деревня Чандыр", t:"Кафе с турецкой кухней, смотровая на реку и Каунос", c:[36.827511,28.608195]},
+    {n:"Древний Каунос", t:"Руины античного порта, гавань которого затянуло илом", c:[36.824523,28.624251]},
+    {n:"Ликийские гробницы", t:"Гробницы Кавна в скале над рекой, около 2400 лет", c:[36.833768,28.634344]},
+    {n:"Центр Дальяна", t:"Городок на реке, лодки вместо такси", c:[36.835017,28.642391]},
+    {n:"Термальные ванны Султание", t:"Sultaniye Kaplıcaları на берегу озера Кёйджегиз", c:[36.873706,28.602621]}
+  ];
+  var map = L.map('map', {scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, referrerPolicy:'strict-origin-when-cross-origin', attribution:'&copy; участники <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  map.on('click', function(){ map.scrollWheelZoom.enable(); });
+  var legend = document.getElementById('legend'), markers = [];
+  pts.forEach(function(p,i){
+    var icon = L.divIcon({className:'', html:'<div class="pin">'+(i+1)+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-14]});
+    var m = L.marker(p.c, {icon:icon, title:p.n, alt:p.n}).addTo(map).bindPopup('<b>'+(i+1)+'. '+p.n+'</b><br>'+p.t);
+    markers.push(m);
+    var li = document.createElement('li'); li.tabIndex = 0;
+    li.innerHTML = '<span class="dot" aria-hidden="true">'+(i+1)+'</span><span><b>'+p.n+'</b><span class="t">'+p.t+'</span></span>';
+    var go = function(){ map.flyTo(p.c, 14, {duration:0.8}); m.openPopup(); };
+    li.addEventListener('click', go);
+    li.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+    legend.appendChild(li);
+  });
+  map.fitBounds(L.featureGroup(markers).getBounds().pad(0.12));
+})();
+</script>
 
 <script type="module">
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
